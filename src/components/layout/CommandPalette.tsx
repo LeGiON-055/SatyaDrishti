@@ -141,7 +141,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
                     className="p-2.5 rounded-lg border border-slate-100 bg-slate-50/70 hover:bg-slate-100 flex items-center justify-between text-slate-800 text-left"
                   >
                     <span className="flex items-center gap-2 font-medium">
-                      <Package className="h-4 w-4 text-blue-600" /> Products Live Crawler
+                      <Package className="h-4 w-4 text-blue-600" /> Products Intelligence
                     </span>
                     <ArrowRight className="h-3 w-3 text-slate-400" />
                   </button>

@@ -117,7 +117,7 @@ export const LandingNavbar: React.FC = () => {
           {/* Desktop Auth Button */}
           <div className="hidden sm:block">
             {isAuthenticated && user ? (
-              <Link to={user.role === 'consumer' ? '/dashboard/complaints' : '/dashboard'}>
+              <Link to={user.role === 'consumer' ? '/directory' : '/dashboard'}>
                 <Button
                   variant="primary"
                   size="sm"
@@ -127,7 +127,7 @@ export const LandingNavbar: React.FC = () => {
                       : ''
                   }`}
                 >
-                  <span>{user.role === 'consumer' ? 'Consumer Grievances' : `Dashboard (${user.role})`}</span>
+                  <span>{user.role === 'consumer' ? 'Public Directory' : `Dashboard (${user.role})`}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
               </Link>
@@ -225,7 +225,7 @@ export const LandingNavbar: React.FC = () => {
           <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
             {isAuthenticated && user ? (
               <Link
-                to={user.role === 'consumer' ? '/dashboard/complaints' : '/dashboard'}
+                to={user.role === 'consumer' ? '/directory' : '/dashboard'}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="w-full block"
               >
@@ -237,7 +237,7 @@ export const LandingNavbar: React.FC = () => {
                       : ''
                   }`}
                 >
-                  <span>{user.role === 'consumer' ? 'Consumer Grievances' : `Dashboard (${user.role})`}</span>
+                  <span>{user.role === 'consumer' ? 'Public Directory' : `Dashboard (${user.role})`}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>

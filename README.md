@@ -38,7 +38,7 @@ The platform is designed around the Legal Metrology Act, 2009 and the Legal Metr
 ### Enforcement and case management
 
 - Violation ledger with evidence, severity, status, review, and action information.
-- Consumer grievance registration, evidence, case correlation, and progress tracking.
+- *(Disabled on frontend for prototype demo)* Consumer complaints/grievance portal (`/dashboard/complaints`).
 - Inspector review and administrative oversight workflows.
 - Manufacturer records, associated products, risk ranking, and dossier views.
 - Show Cause Notice and inspection-report generation with optional Gmail dispatch.
@@ -46,10 +46,8 @@ The platform is designed around the Legal Metrology Act, 2009 and the Legal Metr
 
 ### E-commerce and market intelligence
 
-- Scheduled and on-demand e-commerce listing inspection.
-- Crawler status, history, logs, batch execution, and URL inspection.
-- Optional ScraperAPI and Jina Reader integrations.
-- Product, manufacturer, violation, complaint, OCR-scan, and compliance analytics views.
+- *(Disabled on frontend for prototype demo)* E-commerce scraper/crawler UI (`/dashboard/crawler`); backend crawler endpoints remain available.
+- Product, manufacturer, violation, OCR-scan, and compliance analytics views.
 - GIS-oriented and national/zonal trajectory visualizations.
 
 ### Public and technical experience
@@ -84,11 +82,11 @@ Routes are defined in [`src/App.tsx`](src/App.tsx).
 | `/deployment-architecture` | Deployment architecture and operating model |
 | `/dashboard` | Role-aware dashboard overview |
 | `/dashboard/products` | Product intelligence |
-| `/dashboard/crawler` | E-commerce crawler and inspector |
+| `/dashboard/crawler` | Disabled on frontend for prototype demo (redirects to `/dashboard`) |
 | `/dashboard/scanner` | Product scanner |
 | `/dashboard/violations` | Violation ledger |
 | `/dashboard/manufacturers` | Manufacturer risk ranking and dossiers |
-| `/dashboard/complaints` | Consumer complaints and case portal |
+| `/dashboard/complaints` | Disabled on frontend for prototype demo (redirects to `/dashboard` or `/directory`) |
 | `/dashboard/analytics` | Analytics and enforcement intelligence |
 | `/dashboard/regulatory-rag` | Regulatory retrieval and rule context |
 | `/dashboard/settings` | Currently redirects to `/dashboard` |
@@ -101,9 +99,9 @@ The current login flow is a client-side demonstration flow defined in `src/pages
 
 | Role | Demo email | Demo password | Scope |
 | --- | --- | --- | --- |
-| Consumer | `consumer@demo.gov.in` | `consumer123` | Public directory and grievances |
+| Consumer *(hidden on login)* | `consumer@demo.gov.in` | `consumer123` | Public directory (`/directory`); complaints portal disabled |
 | Inspector | `inspector@demo.gov.in` | `inspect123` | Scanning, inspections, violations, and enforcement work |
-| Admin | `admin@demo.gov.in` | `admin123` | Supervisory analytics, manufacturers, crawler, rules, and administration |
+| Admin | `admin@demo.gov.in` | `admin123` | Supervisory analytics, manufacturers, rules, and administration |
 
 These credentials are for demonstration only, not production authentication. `DashboardLayout` and `Sidebar` apply role-aware client-side restrictions.
 

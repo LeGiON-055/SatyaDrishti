@@ -231,11 +231,7 @@ export const Topbar: React.FC<TopbarProps> = ({ onOpenCommandPalette, onToggleMo
                       key={n.id}
                       onClick={() => {
                         setIsNotificationsOpen(false);
-                        if (n.type === 'warning') {
-                          navigate('/dashboard/complaints');
-                        } else {
-                          navigate('/dashboard/violations');
-                        }
+                        navigate('/dashboard/violations');
                       }}
                       className="p-3 hover:bg-slate-50 dark:hover:bg-slate-800/60 active:bg-slate-100 text-xs transition-colors cursor-pointer"
                     >
@@ -258,11 +254,11 @@ export const Topbar: React.FC<TopbarProps> = ({ onOpenCommandPalette, onToggleMo
                   <button
                     onClick={() => {
                       setIsNotificationsOpen(false);
-                      navigate(isConsumer ? '/dashboard/complaints' : '/dashboard/violations');
+                      navigate(isConsumer ? '/directory' : '/dashboard/violations');
                     }}
                     className="text-xs text-blue-600 dark:text-blue-400 hover:text-blue-800 font-semibold min-h-[36px] w-full flex items-center justify-center"
                   >
-                    {isConsumer ? 'Track All My Grievances →' : 'View All Active Violations →'}
+                    {isConsumer ? 'Browse Public Directory →' : 'View All Active Violations →'}
                   </button>
                 </div>
               </div>
@@ -283,11 +279,7 @@ export const Topbar: React.FC<TopbarProps> = ({ onOpenCommandPalette, onToggleMo
                       key={n.id}
                       onClick={() => {
                         setIsNotificationsOpen(false);
-                        if (n.type === 'warning') {
-                          navigate('/dashboard/complaints');
-                        } else {
-                          navigate('/dashboard/violations');
-                        }
+                        navigate('/dashboard/violations');
                       }}
                       className="p-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/60 text-xs transition-colors cursor-pointer"
                     >
@@ -303,11 +295,11 @@ export const Topbar: React.FC<TopbarProps> = ({ onOpenCommandPalette, onToggleMo
                   <button
                     onClick={() => {
                       setIsNotificationsOpen(false);
-                      navigate(isConsumer ? '/dashboard/complaints' : '/dashboard/violations');
+                      navigate(isConsumer ? '/directory' : '/dashboard/violations');
                     }}
                     className="text-xs text-blue-600 hover:text-blue-800 font-medium"
                   >
-                    {isConsumer ? 'Track All My Grievances →' : 'View All Active Violations →'}
+                    {isConsumer ? 'Browse Public Directory →' : 'View All Active Violations →'}
                   </button>
                 </div>
               </div>
@@ -354,12 +346,12 @@ export const Topbar: React.FC<TopbarProps> = ({ onOpenCommandPalette, onToggleMo
                   <button
                     onClick={() => {
                       setIsProfileOpen(false);
-                      navigate('/dashboard/complaints');
+                      navigate('/directory');
                     }}
                     className="w-full px-4 py-2 text-left text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 flex items-center gap-2 font-medium min-h-[40px]"
                   >
                     <FileCheck2 className="h-3.5 w-3.5 text-emerald-600" />
-                    <span>My Lodged Complaints</span>
+                    <span>Public Directory</span>
                   </button>
                 </div>
               )}

@@ -10,10 +10,9 @@ import { ProductsIntelligence } from './pages/dashboard/ProductsIntelligence';
 import { ProductScanner } from './pages/dashboard/ProductScanner';
 import { ViolationsLedger } from './pages/dashboard/ViolationsLedger';
 import { ManufacturerRiskRanking } from './pages/dashboard/ManufacturerRiskRanking';
-import { ConsumerComplaintsPortal } from './pages/dashboard/ConsumerComplaintsPortal';
+// Disabled for prototype demo: ConsumerComplaintsPortal, EcommerceCrawler
 import { AnalyticsIntelligence } from './pages/dashboard/AnalyticsIntelligence';
 import { RegulatoryRAGPortal } from './pages/dashboard/RegulatoryRAGPortal';
-import { EcommerceCrawler } from './pages/dashboard/EcommerceCrawler';
 import { ScrollToAnchor } from './components/layout/ScrollToAnchor';
 
 import { TechnicalBlogPage } from './pages/TechnicalBlogPage';
@@ -43,11 +42,11 @@ export function App() {
         <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<OverviewDashboard />} />
           <Route path="products" element={<ProductsIntelligence />} />
-          <Route path="crawler" element={<EcommerceCrawler />} />
+          <Route path="crawler" element={<Navigate to="/dashboard" replace />} />
           <Route path="scanner" element={<ProductScanner />} />
           <Route path="violations" element={<ViolationsLedger />} />
           <Route path="manufacturers" element={<ManufacturerRiskRanking />} />
-          <Route path="complaints" element={<ConsumerComplaintsPortal />} />
+          <Route path="complaints" element={<Navigate to="/dashboard" replace />} />
           <Route path="analytics" element={<AnalyticsIntelligence />} />
           <Route path="regulatory-rag" element={<RegulatoryRAGPortal />} />
           <Route path="settings" element={<Navigate to="/dashboard" replace />} />

@@ -27,17 +27,17 @@ export const LoginPage: React.FC = () => {
   const { login, isAuthenticated, user } = useAuthStore();
   const { language, setLanguage, t } = useLanguageStore();
 
-  const [activePortal, setActivePortal] = useState<PortalTab>('consumer');
-  const [email, setEmail] = useState(DEMO_PORTAL_CONFIGS.consumer.demoEmail);
-  const [password, setPassword] = useState(DEMO_PORTAL_CONFIGS.consumer.demoPassword);
+  const [activePortal, setActivePortal] = useState<PortalTab>('inspector');
+  const [email, setEmail] = useState(DEMO_PORTAL_CONFIGS.inspector.demoEmail);
+  const [password, setPassword] = useState(DEMO_PORTAL_CONFIGS.inspector.demoPassword);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  // Initialize portal from query param (e.g. /login?portal=consumer or ?role=inspector)
+  // Initialize portal from query param (e.g. /login?role=inspector)
   useEffect(() => {
     const portalParam = searchParams.get('portal') || searchParams.get('role');
-    if (portalParam && ['consumer', 'inspector', 'admin'].includes(portalParam)) {
+    if (portalParam && ['inspector', 'admin'].includes(portalParam)) {
       handlePortalChange(portalParam as PortalTab);
     }
   }, [searchParams]);
@@ -45,7 +45,7 @@ export const LoginPage: React.FC = () => {
   useEffect(() => {
     if (isAuthenticated && user) {
       if (user.role === 'consumer') {
-        navigate('/dashboard/complaints');
+        navigate('/directory');
       } else {
         navigate('/dashboard');
       }
@@ -108,9 +108,9 @@ export const LoginPage: React.FC = () => {
       login(targetEmail, role);
       setIsLoading(false);
 
-      // Dedicated redirection: Consumers -> Complaints, Officers -> Dashboard
+      // Dedicated redirection: Consumers -> Public Directory, Officers -> Dashboard
       if (role === 'consumer') {
-        navigate('/dashboard/complaints');
+        navigate('/directory');
       } else {
         navigate('/dashboard');
       }
@@ -197,29 +197,9 @@ export const LoginPage: React.FC = () => {
       </div>
 
       <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-xl px-3 sm:px-0 relative z-10">
-        {/* 1. SEPARATED PORTAL SELECTOR TABS */}
+        {/* 1. SEPARATED PORTAL SELECTOR TABS (Consumer portal disabled for prototype demo) */}
         <div className="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md p-1.5 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-subtle mb-4">
-          <div className="grid grid-cols-3 gap-1.5">
-            {/* Consumer Tab */}
-            <button
-              type="button"
-              onClick={() => handlePortalChange('consumer')}
-              className={cn(
-                'flex flex-col items-center justify-center py-2.5 px-2 rounded-xl text-center transition-all text-xs font-semibold gap-1 relative',
-                activePortal === 'consumer'
-                  ? 'bg-emerald-600 text-white shadow-md'
-                  : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60'
-              )}
-            >
-              <span>{t('consumerTab')}</span>
-              <span className={cn(
-                'text-[10px] font-normal leading-none',
-                activePortal === 'consumer' ? 'text-emerald-100 font-medium' : 'text-slate-400'
-              )}>
-                {t('consumerTabSub')}
-              </span>
-            </button>
-
+          <div className="grid grid-cols-2 gap-1.5">
             {/* Inspector Tab */}
             <button
               type="button"

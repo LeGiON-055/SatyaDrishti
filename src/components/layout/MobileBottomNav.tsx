@@ -58,12 +58,6 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
     ];
   } else if (userRole === 'consumer') {
     roleItems = [
-      {
-        to: '/dashboard/complaints',
-        label: 'Grievances',
-        icon: MessageSquareWarning,
-        badge: newComplaintsCount > 0 ? newComplaintsCount : undefined,
-      },
       { to: '/directory', label: 'Directory', icon: Building2 },
     ];
   } else {

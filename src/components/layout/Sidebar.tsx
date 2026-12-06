@@ -76,12 +76,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
       roles: ['admin', 'inspector'],
     },
     {
-      to: '/dashboard/crawler',
-      label: 'E-Commerce Crawler',
-      icon: Bot,
-      roles: ['admin'],
-    },
-    {
       to: '/dashboard/scanner',
       label: 'Product Scanner',
       icon: ScanLine,
@@ -102,19 +96,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
       icon: Building2,
       badge: manufacturers?.length > 0 ? `${manufacturers.length}` : '1.2K',
       roles: ['admin'],
-    },
-    {
-      to: '/dashboard/complaints',
-      label:
-        userRole === 'consumer'
-          ? 'File & Track Complaints'
-          : userRole === 'inspector'
-          ? 'Assigned Grievances'
-          : 'Grievance Adjudication',
-      icon: MessageSquareWarning,
-      badge: newComplaintsCount > 0 ? `${newComplaintsCount}` : undefined,
-      badgeVariant: 'warning' as const,
-      roles: ['admin', 'inspector', 'consumer'], // Exclude manufacturer
     },
     {
       to: '/dashboard/analytics',

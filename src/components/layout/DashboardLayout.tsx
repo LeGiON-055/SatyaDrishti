@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Outlet, Navigate, useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
@@ -21,9 +21,9 @@ export const DashboardLayout: React.FC = () => {
     return <Navigate to="/login" replace />;
   }
 
-  // Consumer Portal Restriction: Consumers are strictly scoped to the Complaints portal
-  if (user?.role === 'consumer' && location.pathname !== '/dashboard/complaints') {
-    return <Navigate to="/dashboard/complaints" replace />;
+  // Consumer Portal Restriction: Redirect consumers to public directory (complaints portal disabled)
+  if (user?.role === 'consumer') {
+    return <Navigate to="/directory" replace />;
   }
 
   // Inspector Portal Restriction: Restrict crawler and manufacturer features

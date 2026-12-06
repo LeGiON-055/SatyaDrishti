@@ -125,15 +125,9 @@ export const ScanCorrelationCard: React.FC = () => {
             <div className="flex items-center gap-2 font-semibold">
               <CheckCircle className="h-4 w-4 text-emerald-600 shrink-0" />
               <span>
-                Formal statutory grievance ticket <span className="font-mono font-bold text-emerald-950">{lodgedTicketId}</span> has been lodged into the Consumer Complaints Portal with all RAG statutory mappings.
+                Formal statutory grievance ticket <span className="font-mono font-bold text-emerald-950">{lodgedTicketId}</span> has been recorded with all RAG statutory mappings.
               </span>
             </div>
-            <a
-              href="/dashboard/complaints"
-              className="text-emerald-700 hover:text-emerald-900 font-bold underline shrink-0"
-            >
-              View in Portal &rarr;
-            </a>
           </div>
         )}
 
